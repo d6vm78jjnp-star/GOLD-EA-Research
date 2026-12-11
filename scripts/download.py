@@ -8,7 +8,8 @@ def download(symbol,day):
     path=ROOT/symbol/(day.isoformat()+".csv")
     if path.exists(): return
     url=f"https://datafeed.dukascopy.com/datafeed/{symbol}/{day.year}/{day.month-1:02}/{day.day:02}/BID_candles_min_1.bi5"
-    for attempt in range(3):
+    for attempt in range(5):
+        time.sleep(3)
         try:
             with urllib.request.urlopen(url,timeout=30) as r: raw=r.read()
             if not raw: return
@@ -28,12 +29,17 @@ def download(symbol,day):
             return
         except urllib.error.HTTPError as e:
             if e.code==404: print("missing",symbol,day); return
-            if attempt==2: raise
+            if e.code==429:
+                delay=e.headers.get('Retry-After','')
+                time.sleep(max(60, int(delay) if delay.isdigit() else 60*2**attempt))
+                if attempt==4: raise
+                continue
+            if attempt==4: raise
         except Exception:
-            if attempt==2: raise
+            if attempt==4: raise
         time.sleep(2**attempt)
 start=dt.date.fromisoformat(os.getenv("START","2026-03-26"))
 end=dt.date.fromisoformat(os.getenv("END","2026-09-25"))
 jobs=[(s,start+dt.timedelta(days=i)) for i in range((end-start).days+1) for s in SYMBOLS]
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
     list(pool.map(lambda x:download(*x),jobs))
