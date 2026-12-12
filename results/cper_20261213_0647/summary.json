@@ -1,0 +1,104 @@
+{
+  "bars": 2880,
+  "configs": [
+    {
+      "add": 0,
+      "cost": 0.3,
+      "delay": 0,
+      "pf": 1.8623125681131825,
+      "net": 70381.64999999953,
+      "count": 172,
+      "max": 7425.000000000164,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "add": 1,
+      "cost": 0.3,
+      "delay": 0,
+      "pf": 2.1599856678168847,
+      "net": 130144.64999999973,
+      "count": 252,
+      "max": 13306.500000000224,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "add": 2,
+      "cost": 0.3,
+      "delay": 0,
+      "pf": 2.1435216528886274,
+      "net": 115530.44999999997,
+      "count": 226,
+      "max": 11694.000000000224,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "add": 3,
+      "cost": 0.3,
+      "delay": 0,
+      "pf": 2.092756161483787,
+      "net": 104070.59999999982,
+      "count": 208,
+      "max": 14016.000000000158,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    }
+  ],
+  "stress": [
+    {
+      "add": 1,
+      "cost": 0.6,
+      "delay": 0,
+      "pf": 1.9993148904707865,
+      "net": 118804.64999999973,
+      "count": 252,
+      "max": 13621.500000000224,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "add": 1,
+      "cost": 0.3,
+      "delay": 1,
+      "pf": 2.657978611977228,
+      "net": 143650.50000000058,
+      "count": 243,
+      "max": 8358.000000000202,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    }
+  ],
+  "cuts": [
+    {
+      "n": 720,
+      "match": true,
+      "events": 136
+    },
+    {
+      "n": 1440,
+      "match": true,
+      "events": 226
+    },
+    {
+      "n": 2160,
+      "match": true,
+      "events": 366
+    }
+  ],
+  "previous": 1.862312568,
+  "limitations": "OHLC only; margin 1:1000 gross, stopout at open only; no independent implementation; reused data; children independent exits; one child attempt per parent; no forced liquidation"
+}
