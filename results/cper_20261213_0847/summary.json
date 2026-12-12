@@ -1,0 +1,86 @@
+{
+  "bars": 2880,
+  "gaps": 0,
+  "previousPF": 2.1807619854886546,
+  "basket": {
+    "pf": 2.1807619854886546,
+    "net": 132475.64999999985,
+    "count": 252,
+    "max": 13306.500000000224,
+    "reject": 0,
+    "lc": 0,
+    "open": 0,
+    "pending": 0
+  },
+  "individual": {
+    "pf": 2.1599856678168847,
+    "net": 130144.64999999973,
+    "count": 252,
+    "max": 13306.500000000224,
+    "reject": 0,
+    "lc": 0,
+    "open": 0,
+    "pending": 0
+  },
+  "stress": [
+    {
+      "pf": 2.0189218924668153,
+      "net": 121135.64999999985,
+      "count": 252,
+      "max": 13621.500000000224,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "pf": 2.6591385581695732,
+      "net": 143751.00000000047,
+      "count": 243,
+      "max": 8358.000000000202,
+      "reject": 0,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    },
+    {
+      "pf": 2.2312263176024647,
+      "net": 128672.99999999939,
+      "count": 240,
+      "max": 11196.449999999923,
+      "reject": 8,
+      "lc": 0,
+      "open": 0,
+      "pending": 0
+    }
+  ],
+  "thirds": [
+    19283.249999999334,
+    4973.849999999242,
+    108218.55000000125
+  ],
+  "cuts": [
+    {
+      "n": 720,
+      "events": 136,
+      "signals": 45,
+      "eventMatch": true,
+      "signalMatch": true
+    },
+    {
+      "n": 1440,
+      "events": 226,
+      "signals": 77,
+      "eventMatch": true,
+      "signalMatch": true
+    },
+    {
+      "n": 2160,
+      "events": 366,
+      "signals": 127,
+      "eventMatch": true,
+      "signalMatch": true
+    }
+  ],
+  "limitations": "same two days, independent rewritten order engine but previous event log unavailable, no unknown data, open-only stopout"
+}
