@@ -1,0 +1,17 @@
+label,prefix,signals,match
+family0,25000,33,true
+family0,350000,459,true
+family0,1100000,1516,true
+family0,1850000,2517,true
+family1,25000,101,true
+family1,350000,1322,true
+family1,1100000,4157,true
+family1,1850000,6920,true
+family2,25000,35,true
+family2,350000,433,true
+family2,1100000,1388,true
+family2,1850000,2275,true
+frequency,25000,247,true
+frequency,350000,3440,true
+frequency,1100000,10767,true
+frequency,1850000,17845,true
