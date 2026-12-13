@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/GOLD_LocalModel_Validation_Records.zip",
+  "file_id": "file_000000000eb88206b82b159aa5602d28",
+  "library_file_id": "libfile_fde3_f-13239062f4048191a66bb7b26388d0ee_3d7f07ada5b08191b6f02b0ad7f81804",
+  "file_name": "GOLD_LocalModel_Validation_Records.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 17413012,
+  "external_connectors_accessed": false
+}
