@@ -1,0 +1,71 @@
+{
+  "status": "not_accepted",
+  "single_entry_training_variants": 864,
+  "averaging_training_variants": 192,
+  "averaging_scenarios": 288,
+  "highest_observed_grid_pf": {
+    "initial_rule": "family2",
+    "grid_mode": 1,
+    "grid_value": 6,
+    "multiplier": 2.0,
+    "take_ratio": 0.5,
+    "cost": 2,
+    "leverage": 1000,
+    "carry_per_oz_day": 0.0,
+    "orders": 1770,
+    "cycles": 1016,
+    "order_pf": 1.42339695717,
+    "basket_pf": 1.72144992372,
+    "net_jpy": 2885837.571,
+    "max_negative_jpy": 500000.0,
+    "dd_jpy": 1608336.726,
+    "max_positions": 8,
+    "max_total_lots": 2.55,
+    "min_margin_pct": 2364.64432522,
+    "cap_stops": 8,
+    "margin_stopouts": 0,
+    "rejections": 0,
+    "forced_end": 1,
+    "max_hold_hours": 647.5
+  },
+  "single_position_audit": {
+    "signal_implementations": [
+      {
+        "label": "family0",
+        "signals": 2952,
+        "match": true
+      },
+      {
+        "label": "family1",
+        "signals": 8081,
+        "match": true
+      },
+      {
+        "label": "family2",
+        "signals": 2709,
+        "match": true
+      },
+      {
+        "label": "frequency",
+        "signals": 20730,
+        "match": true
+      }
+    ],
+    "single_position_records": 51863,
+    "pnl_and_pf_match": true,
+    "scope": "Independent signals and record aggregation; not an independent execution-engine replay."
+  },
+  "grid_audit_records": 775973,
+  "input_manifest": {
+    "first_utc": "2020-10-01 00:00:00+00:00",
+    "last_utc": "2026-09-30 23:59:00+00:00",
+    "rows": 2159062,
+    "paired_raw_rows": 3117562,
+    "removed_scheduled_closed": 958500,
+    "removed_inverted": 0,
+    "sha256": "7c3fa7bb2ca2336a88de642974f2238de5b8796603c6694aef327692e7b700c9",
+    "source": "Existing 72 monthly Dukascopy BID/ASK candles files per side.",
+    "cleaning": "NY calendar closures and inverted opening spreads only. In-session flat runs retained.",
+    "limitation": "Quote OHLC has no independent per-minute tick-presence flag. Fill simulation is an approximation."
+  }
+}
