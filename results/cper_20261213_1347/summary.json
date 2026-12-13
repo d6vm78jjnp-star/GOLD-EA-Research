@@ -1,0 +1,67 @@
+{
+  "bars": 2880,
+  "zeroVolume": 240,
+  "baseline": {
+    "pf": 2.1807619854886546,
+    "net": 132475.64999999985,
+    "count": 252,
+    "max": 13306.500000000224,
+    "reject": 0,
+    "lc": 0,
+    "open": 0,
+    "pending": 0,
+    "skipped": 0,
+    "flat": 0
+  },
+  "skipZeroVolume": {
+    "pf": 2.175287913581111,
+    "net": 131815.6499999998,
+    "count": 248,
+    "max": 13306.500000000224,
+    "reject": 0,
+    "lc": 0,
+    "open": 4,
+    "pending": 0,
+    "skipped": 240,
+    "flat": 0
+  },
+  "doubleCost": {
+    "pf": 2.015986833629307,
+    "net": 120655.64999999979,
+    "count": 248,
+    "max": 13621.500000000224,
+    "reject": 0,
+    "lc": 0,
+    "open": 4,
+    "pending": 0,
+    "skipped": 240,
+    "flat": 0
+  },
+  "delay": {
+    "pf": 2.6525854440736802,
+    "net": 143151.0000000004,
+    "count": 240,
+    "max": 8358.000000000202,
+    "reject": 0,
+    "lc": 0,
+    "open": 3,
+    "pending": 0,
+    "skipped": 240,
+    "flat": 0
+  },
+  "cuts": [
+    {
+      "n": 720,
+      "match": true
+    },
+    {
+      "n": 1440,
+      "match": true
+    },
+    {
+      "n": 2160,
+      "match": true
+    }
+  ],
+  "limitations": "Zero volume is a proxy for nontradability, not proof; indicator windows retain all bars; no unknown data or intrabar stopout."
+}
