@@ -1,0 +1,27 @@
+{
+  "signal_implementations": [
+    {
+      "label": "family0",
+      "signals": 2952,
+      "match": true
+    },
+    {
+      "label": "family1",
+      "signals": 8081,
+      "match": true
+    },
+    {
+      "label": "family2",
+      "signals": 2709,
+      "match": true
+    },
+    {
+      "label": "frequency",
+      "signals": 20730,
+      "match": true
+    }
+  ],
+  "single_position_records": 51863,
+  "pnl_and_pf_match": true,
+  "scope": "Independent signals and record aggregation; not an independent execution-engine replay."
+}
