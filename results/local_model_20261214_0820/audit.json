@@ -1,0 +1,13 @@
+{
+  "folds": 32,
+  "feature_prefix_checks": [
+    25000,
+    350000,
+    1100000,
+    1850000
+  ],
+  "label_horizons_purged": true,
+  "prediction_to_signal_matches": true,
+  "trade_records_reaggregated": 24007,
+  "limitations": "Does not independently retrain the models or replay the entire execution engine."
+}
