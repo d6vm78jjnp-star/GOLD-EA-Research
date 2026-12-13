@@ -1,0 +1,7 @@
+{
+  "scenarios": 72,
+  "order_records": 233542,
+  "pnl_and_two_pf_measures_match": true,
+  "carry_accrual_matches_elapsed_time": true,
+  "scope": "Independent aggregation of every saved scenario. Not an independent event-engine replay."
+}
