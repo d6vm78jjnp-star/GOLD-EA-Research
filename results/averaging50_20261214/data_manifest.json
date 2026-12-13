@@ -1,0 +1,12 @@
+{
+  "first_utc": "2020-10-01 00:00:00+00:00",
+  "last_utc": "2026-09-30 23:59:00+00:00",
+  "rows": 2159062,
+  "paired_raw_rows": 3117562,
+  "removed_scheduled_closed": 958500,
+  "removed_inverted": 0,
+  "sha256": "7c3fa7bb2ca2336a88de642974f2238de5b8796603c6694aef327692e7b700c9",
+  "source": "Existing 72 monthly Dukascopy BID/ASK candles files per side.",
+  "cleaning": "NY calendar closures and inverted opening spreads only. In-session flat runs retained.",
+  "limitation": "Quote OHLC has no independent per-minute tick-presence flag. Fill simulation is an approximation."
+}
