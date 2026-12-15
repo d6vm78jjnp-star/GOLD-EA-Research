@@ -1,0 +1,46 @@
+name: USDJPY Currency Flow Pilot
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: UTC start date
+        default: '2026-03-26'
+        required: true
+      end:
+        description: UTC end date
+        default: '2026-04-07'
+        required: true
+  push:
+    paths:
+      - '.github/workflows/currency-flow-pilot.yml'
+permissions:
+  contents: write
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch bounded USDJPY cross-pair pilot
+        env:
+          START: ${{ inputs.start || '2026-03-26' }}
+          END: ${{ inputs.end || '2026-04-07' }}
+        run: python results/currency_flow/acquire_usdjpy_pilot.py --start "$START" --end "$END" --budget 28
+      - name: Save acquired real prices
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/bid_ask
+          git add -A data/bid_ask
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache USDJPY cross-pair pilot prices"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
