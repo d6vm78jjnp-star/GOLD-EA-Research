@@ -1,0 +1,2 @@
+source,lookback,hold,cper,period_train,cost_pips,n_train,pf_train,win_train,net_pips_train,max_closed_dd_pips_train,period_test,n_test,pf_test,win_test,net_pips_test,max_closed_dd_pips_test
+EUR+GOLD,3,60,True,train,1,108,1.1897708863688785,0.4907407407407407,81.99999999999204,112.80000000001404,test,64,1.123797305965398,0.421875,38.60000000000957,129.39999999998918
