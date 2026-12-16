@@ -2,6 +2,7 @@ import datetime as dt
 import pathlib, struct, lzma, urllib.request, urllib.error, time, csv
 import concurrent.futures
 import os
+import sys
 ROOT=pathlib.Path("data")
 SYMBOLS={"XAUUSD":1000,"XAGUSD":1000,"EURUSD":100000,"USDJPY":1000,"USDCHF":100000,"GBPUSD":100000,"AUDUSD":100000,"USDCAD":100000,"NZDUSD":100000,"USDSEK":100000}
 def download(symbol,day):
@@ -9,7 +10,7 @@ def download(symbol,day):
     if path.exists(): return
     url=f"https://datafeed.dukascopy.com/datafeed/{symbol}/{day.year}/{day.month-1:02}/{day.day:02}/BID_candles_min_1.bi5"
     for attempt in range(5):
-        time.sleep(3)
+        time.sleep(8)
         try:
             with urllib.request.urlopen(url,timeout=30) as r: raw=r.read()
             if not raw: return
@@ -30,6 +31,7 @@ def download(symbol,day):
         except urllib.error.HTTPError as e:
             if e.code==404: print("missing",symbol,day); return
             if e.code==429:
+                if attempt>=1: raise
                 delay=e.headers.get('Retry-After','')
                 time.sleep(max(60, int(delay) if delay.isdigit() else 60*2**attempt))
                 if attempt==4: raise
@@ -40,8 +42,19 @@ def download(symbol,day):
         time.sleep(2**attempt)
 start=dt.date.fromisoformat(os.getenv("START","2026-03-26"))
 end=dt.date.fromisoformat(os.getenv("END","2026-09-25"))
-jobs=[(s,start+dt.timedelta(days=i)) for i in range((end-start).days+1) for s in SYMBOLS if (start+dt.timedelta(days=i)).weekday()<5]
-# Prioritize missing recent cross-market data; extend dates with START and END.
-jobs.sort(key=lambda x: (x[1], x[0] in {"XAUUSD","XAGUSD","EURUSD","USDJPY"}))
-with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-    list(pool.map(lambda x:download(*x),jobs))
+primary=["XAUUSD","XAGUSD","EURUSD","USDJPY"]
+symbols=os.getenv("SYMBOLS",",".join(primary)).split(",")
+limit=int(os.getenv("MAX_REQUESTS","40"))
+jobs=[(s,start+dt.timedelta(days=i)) for i in range((end-start).days+1) for s in symbols if (start+dt.timedelta(days=i)).weekday()<5]
+attempted=0
+for s,day in jobs:
+    if (ROOT/s/(day.isoformat()+".csv")).exists(): continue
+    if attempted>=limit: break
+    attempted+=1
+    try:
+        download(s,day)
+    except urllib.error.HTTPError as e:
+        print(f"Download failed: {s} {day} HTTP {e.code}",flush=True)
+        if e.code==429: sys.exit(75)
+        raise
+print(f"Batch attempted: {attempted}",flush=True)
