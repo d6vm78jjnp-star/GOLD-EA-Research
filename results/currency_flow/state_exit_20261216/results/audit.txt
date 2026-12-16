@@ -1,0 +1,1 @@
+PASS: 13 file checksums, 4 prefix checks for all signal fields, exact entry/exit fixture, 23,792 trade checks and aggregate arithmetic.
