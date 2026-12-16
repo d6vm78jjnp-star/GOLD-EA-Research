@@ -1,0 +1,4 @@
+{"symbol": "XAUUSD", "bytes": 15205326, "sha256": "a587597bbf88c2d868a00a4e0019cd705cee6ca4f20b0485d6b745f19fcc8225", "url": "https://raw.githubusercontent.com/getdata-finance/xauusd-1m-ohlcv-metals-historical-data/main/XAUUSD_1m.csv"}
+{"symbol": "XAGUSD", "bytes": 16129070, "sha256": "9de1ce5628f3595fad0eb4ef8ed75a29970c47670f97c67724bd11febe357aba", "url": "https://raw.githubusercontent.com/getdata-finance/xagusd-1m-ohlcv-metals-historical-data/main/XAGUSD_1m.csv"}
+{"symbol": "EURUSD", "bytes": 17492135, "sha256": "45809545ca938322235142925d69f7c39ad4cb18d7836b9ffa090ee2653bc8f0", "url": "https://raw.githubusercontent.com/getdata-finance/eurusd-1m-ohlcv-forex-historical-data/main/EURUSD_1m.csv"}
+{"symbol": "USDJPY", "bytes": 17476770, "sha256": "b60eb21e403087529250c917b5bb4922937a9be660a5f7730275db9da05c7b8a", "url": "https://raw.githubusercontent.com/getdata-finance/usdjpy-1m-ohlcv-forex-historical-data/main/USDJPY_1m.csv"}
