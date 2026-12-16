@@ -10,7 +10,7 @@ def download(symbol,day):
     if path.exists(): return
     url=f"https://datafeed.dukascopy.com/datafeed/{symbol}/{day.year}/{day.month-1:02}/{day.day:02}/BID_candles_min_1.bi5"
     for attempt in range(5):
-        time.sleep(8)
+        time.sleep(max(15, int(os.getenv('REQUEST_INTERVAL','30'))))
         try:
             with urllib.request.urlopen(url,timeout=30) as r: raw=r.read()
             if not raw: return
@@ -31,10 +31,9 @@ def download(symbol,day):
         except urllib.error.HTTPError as e:
             if e.code==404: print("missing",symbol,day); return
             if e.code==429:
-                if attempt>=1: raise
-                delay=e.headers.get('Retry-After','')
-                time.sleep(max(60, int(delay) if delay.isdigit() else 60*2**attempt))
                 if attempt==4: raise
+                delay=e.headers.get('Retry-After','')
+                time.sleep(max(120*2**attempt, int(delay) if delay.isdigit() else 0))
                 continue
             if attempt==4: raise
         except Exception:
