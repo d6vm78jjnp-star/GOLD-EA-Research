@@ -1,0 +1,77 @@
+verified XAUUSD-2025-01-part0000.parquet
+verified XAUUSD-2025-01-part0001.parquet
+verified XAUUSD-2025-01-part0002.parquet
+verified XAUUSD-2025-02-part0000.parquet
+verified XAUUSD-2025-02-part0001.parquet
+verified XAUUSD-2025-02-part0002.parquet
+verified XAUUSD-2025-03-part0000.parquet
+verified XAUUSD-2025-03-part0001.parquet
+verified XAUUSD-2025-03-part0002.parquet
+verified XAUUSD-2025-04-part0000.parquet
+verified XAUUSD-2025-04-part0001.parquet
+verified XAUUSD-2025-04-part0002.parquet
+verified XAUUSD-2025-04-part0003.parquet
+verified XAUUSD-2025-05-part0000.parquet
+verified XAUUSD-2025-05-part0001.parquet
+verified XAUUSD-2025-05-part0002.parquet
+verified XAUUSD-2025-06-part0000.parquet
+verified XAUUSD-2025-06-part0001.parquet
+verified XAUUSD-2025-06-part0002.parquet
+verified XAUUSD-2025-07-part0000.parquet
+verified XAUUSD-2025-07-part0001.parquet
+verified XAUUSD-2025-08-part0000.parquet
+verified XAUUSD-2025-08-part0001.parquet
+verified XAUUSD-2025-08-part0002.parquet
+verified XAUUSD-2025-09-part0000.parquet
+verified XAUUSD-2025-09-part0001.parquet
+verified XAUUSD-2025-09-part0002.parquet
+verified XAUUSD-2025-10-part0000.parquet
+verified XAUUSD-2025-10-part0001.parquet
+verified XAUUSD-2025-10-part0002.parquet
+verified XAUUSD-2025-10-part0003.parquet
+verified XAUUSD-2025-10-part0004.parquet
+verified XAUUSD-2025-11-part0000.parquet
+verified XAUUSD-2025-11-part0001.parquet
+verified XAUUSD-2025-11-part0002.parquet
+verified XAUUSD-2025-11-part0003.parquet
+verified XAUUSD-2025-12-part0000.parquet
+verified XAUUSD-2025-12-part0001.parquet
+verified XAUUSD-2025-12-part0002.parquet
+verified XAUUSD-2025-12-part0003.parquet
+XAUUSD 2025-01 ticks 5798226 events 2860 first 2025-01-01 23:00:00.455000+00:00 last 2025-01-31 21:59:56.320000+00:00
+XAUUSD 2025-02 ticks 5815784 events 2382 first 2025-02-02 23:03:06.059000+00:00 last 2025-02-28 21:59:58.085000+00:00
+XAUUSD 2025-03 ticks 5396499 events 2312 first 2025-03-02 23:00:04.206000+00:00 last 2025-03-31 23:59:58.597000+00:00
+XAUUSD 2025-04 ticks 6160835 events 2470 first 2025-04-01 00:00:00.053000+00:00 last 2025-04-30 23:59:58.075000+00:00
+XAUUSD 2025-05 ticks 5325473 events 2689 first 2025-05-01 00:00:00.081000+00:00 last 2025-05-30 20:59:59.786000+00:00
+XAUUSD 2025-06 ticks 4752206 events 2356 first 2025-06-01 22:00:01.398000+00:00 last 2025-06-30 23:59:58.370000+00:00
+XAUUSD 2025-07 ticks 4192283 events 2401 first 2025-07-01 00:00:00.130000+00:00 last 2025-07-31 23:59:59.345000+00:00
+XAUUSD 2025-08 ticks 4332294 events 2272 first 2025-08-01 00:00:00+00:00 last 2025-08-31 23:59:59.986000+00:00
+XAUUSD 2025-09 ticks 5823801 events 2693 first 2025-09-01 00:00:00.037000+00:00 last 2025-09-30 23:59:58.995000+00:00
+XAUUSD 2025-10 ticks 9296228 events 2935 first 2025-10-01 00:00:00.050000+00:00 last 2025-10-31 20:59:58.982000+00:00
+XAUUSD 2025-11 ticks 6537897 events 2443 first 2025-11-02 23:00:00.693000+00:00 last 2025-11-30 23:59:59.985000+00:00
+XAUUSD 2025-12 ticks 7982451 events 2846 first 2025-12-01 00:00:00.036000+00:00 last 2025-12-31 21:58:59.943000+00:00
+symbol         mode period           entry     n  wins   win_pct  max_loss_streak  net_per100_at1p8
+XAUUSD   paired_all    all      touch_move 30659 15524 50.634398               14         -8.858084
+XAUUSD   paired_all    all    confirm_move 30659 15367 50.122313               15         -9.779836
+XAUUSD   paired_all    all    touch_bidask 30659  6887 22.463225               66        -59.566196
+XAUUSD   paired_all    all  confirm_bidask 30659  6814 22.225121               53        -59.994781
+XAUUSD   paired_all    all   touch_delay1s 30012 15281 50.916300               14         -8.350660
+XAUUSD   paired_all    all confirm_delay1s 30012 15051 50.149940               12         -9.730108
+XAUUSD   paired_all    all   touch_delay3s 30207 15377 50.905419               16         -8.370245
+XAUUSD   paired_all    all   touch_delay5s 30235 15350 50.768976               14         -8.615843
+XAUUSD  first_touch    all      touch_move 10376  5267 50.761372               10         -8.629530
+XAUUSD  first_touch    all    confirm_move 10376  5243 50.530069               15         -9.045875
+XAUUSD  first_touch    all    touch_bidask 10376  2395 23.082113               48        -58.452197
+XAUUSD  first_touch    all  confirm_bidask 10376  2387 23.005012               35        -58.590979
+XAUUSD  first_touch    all   touch_delay1s 10197  5187 50.867902               11         -8.437776
+XAUUSD  first_touch    all confirm_delay1s 10197  5142 50.426596               14         -9.232127
+XAUUSD  first_touch    all   touch_delay3s 10247  5241 51.146677               11         -7.935981
+XAUUSD  first_touch    all   touch_delay5s 10244  5227 51.024990               10         -8.155018
+XAUUSD repeat_touch    all      touch_move 20283 10257 50.569442               14         -8.975004
+XAUUSD repeat_touch    all    confirm_move 20283 10124 49.913721               13        -10.155302
+XAUUSD repeat_touch    all    touch_bidask 20283  4492 22.146625               50        -60.136075
+XAUUSD repeat_touch    all  confirm_bidask 20283  4427 21.826160               49        -60.712912
+XAUUSD repeat_touch    all   touch_delay1s 19815 10094 50.941206               12         -8.305829
+XAUUSD repeat_touch    all confirm_delay1s 19815  9909 50.007570               13         -9.986374
+XAUUSD repeat_touch    all   touch_delay3s 19960 10136 50.781563               13         -8.593186
+XAUUSD repeat_touch    all   touch_delay5s 19991 10123 50.637787               13         -8.851983
