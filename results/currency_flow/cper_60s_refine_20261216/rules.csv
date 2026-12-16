@@ -1,0 +1,5 @@
+symbol,mode,model,rule
+USDJPY,rule,usd_pressure_30_low_q0.2,"{'feature': 'usd_pressure_30', 'threshold': np.float64(-0.0003519593642706644), 'side': 'low', 'orientation': -1}"
+USDJPY,learned,tree_d2_leaf1000_conf0.55,"{'model': 'tree_d2_leaf1000', 'confidence': 0.55}"
+XAUUSD,rule,range_atr_60_high_q0.8,"{'feature': 'range_atr_60', 'threshold': np.float64(1.6105202881036935), 'side': 'high', 'orientation': -1}"
+XAUUSD,learned,logit_C0.01_conf0.55,"{'model': 'logit_C0.01', 'confidence': 0.55}"
