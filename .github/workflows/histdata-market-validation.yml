@@ -1,0 +1,49 @@
+name: HistData alternative six-year market validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/histdata-market-validation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: histdata-alternative-market-validation
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      STUDY: results/market_data/alternative_20261217
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install numpy pandas pyarrow
+      - name: Download six calendar years (2020-2025)
+        run: |
+          set -o pipefail
+          mkdir -p "$STUDY/results/six_year"
+          python "$STUDY/fetch_histdata.py" --years 2020 2021 2022 2023 2024 2025 --root "$RUNNER_TEMP/histdata_raw" --delay 4 | tee "$STUDY/results/six_year/acquisition.jsonl"
+      - name: Validate six year archives and calculate correlations
+        run: python "$STUDY/audit_market.py" --provider histdata_year --root "$RUNNER_TEMP/histdata_raw" --out "$STUDY/results/six_year"
+      - name: Save derived results and acquisition status (not raw archives)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$STUDY"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "HistData alternative four market validation results"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main:refs/remotes/origin/main
+            if ! git rebase origin/main; then git rebase --abort; exit 1; fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1

@@ -38,9 +38,18 @@ def load_histdata(root,months=False,keys=None):
                 n=[n for n in z.namelist() if n.lower().endswith('.csv')]
                 assert len(n)==1,(p,n)
                 d=pd.read_csv(z.open(n[0]),sep=';',header=None,names=['datetime','open','high','low','close','volume'])
-            d.index=pd.to_datetime(d.pop('datetime'),format='%Y%m%d %H%M%S').dt.tz_localize('Etc/GMT+5').dt.tz_convert('UTC')
-            all.append(validate(d,s));manifest.append(dict(symbol=s,file=p.name,sha256=hashfile(p),bytes=p.stat().st_size,rows=len(d)))
-        out[s]=validate(pd.concat(all),s)
+            local=pd.to_datetime(d.pop('datetime'),format='%Y%m%d %H%M%S')
+            key=p.stem.split('_')[-1]
+            assert (local.dt.year==int(key[:4])).all(),f'Wrong archive year: {p}'
+            if len(key)==6:assert (local.dt.month==int(key[4:])).all(),f'Wrong archive month: {p}'
+            d.index=local.dt.tz_localize('Etc/GMT+5').dt.tz_convert('UTC')
+            raw_rows=len(d);dup=d.index.duplicated(keep=False);duplicate_rows=int(dup.sum())
+            # Ambiguous repeated minute: exclude every row at that timestamp, not choose one.
+            d=d.loc[~dup]
+            all.append(validate(d,s));manifest.append(dict(symbol=s,file=p.name,sha256=hashfile(p),bytes=p.stat().st_size,raw_rows=raw_rows,duplicate_rows_excluded=duplicate_rows,rows=len(d)))
+        combined=pd.concat(all)
+        assert not combined.index.duplicated().any(),f'Cross-archive duplicate: {s}'
+        out[s]=validate(combined,s)
     return out,manifest
 def load_hf(root):
     out={};manifest=[]
@@ -59,7 +68,8 @@ def require_histdata_files(root,period):
     if missing:raise RuntimeError('INCOMPLETE: '+','.join(missing))
 def audit(out,manifest,destination,start,end):
     destination.mkdir(parents=True,exist_ok=True)
-    pd.DataFrame(manifest).to_csv(destination/'manifest.csv',index=False)
+    provenance=pd.DataFrame(manifest)
+    provenance.to_csv(destination/'manifest.csv',index=False)
     out={s:d[(d.index>=start)&(d.index<end)].copy() for s,d in out.items()}
     assert all(len(d)>0 for d in out.values())
     ix=out[S[0]].index
@@ -77,7 +87,7 @@ def audit(out,manifest,destination,start,end):
         missing_dates=sorted(set(weekday_all.date)-set(counts.index))
         rows.append(dict(symbol=s,rows=len(d),first=d.index[0],last=d.index[-1],dates=len(counts),
                          weekday_dates_without_any_data=len(missing_dates),missing_weekday_dates=';'.join(map(str,missing_dates)),
-                         duplicate_timestamps=int(d.index.duplicated().sum()),bad_ohlc=0,
+                         duplicate_timestamps=int(d.index.duplicated().sum()),source_duplicate_rows_excluded=int(provenance.loc[provenance.symbol==s,'duplicate_rows_excluded'].sum()) if 'duplicate_rows_excluded' in provenance else 0,bad_ohlc=0,
                          gap_events=int((gaps>1).sum()),weekday_same_date_gap_minutes=int((inside-1).clip(lower=0).sum()),
                          missing_vs_union=len(union)-len(d),shared_all4=len(ix),
                          open_equals_prev_close_pct=100*float((d.open.iloc[1:].to_numpy()==d.close.iloc[:-1].to_numpy()).mean()),
