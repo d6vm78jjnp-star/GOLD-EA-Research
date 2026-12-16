@@ -1,0 +1,15 @@
+horizon,mode,model,metadata
+1,full,stump_jpy_5_speed_q0.25,"{'feature': 'jpy_5_speed', 'threshold': np.float64(-6.7541958799285e-06), 'below': 1, 'above': -1}"
+1,filtered,tree_d1_leaf120_conf0.55,"{'model': 'tree_d1_leaf120', 'tree_scaled': '|--- accel_10_vs30 <= -0.38\n|   |--- class: 1\n|--- accel_10_vs30 >  -0.38\n|   |--- class: 0\n'}"
+3,full,stump_usd_5_speed_q0.25,"{'feature': 'usd_5_speed', 'threshold': np.float64(-4.3141005363835545e-06), 'below': 1, 'above': -1}"
+3,filtered,tree_d2_leaf120_conf0.55,"{'model': 'tree_d2_leaf120', 'tree_scaled': '|--- trend_atr30 <= -0.54\n|   |--- breadth_1 <= -0.41\n|   |   |--- class: 1\n|   |--- breadth_1 >  -0.41\n|   |   |--- class: 1\n|--- trend_atr30 >  -0.54\n|   |--- jpy_5_speed <= 0.24\n|   |   |--- class: 0\n|   |--- jpy_5_speed >  0.24\n|   |   |--- class: 0\n'}"
+5,full,stump_breadth_5_q0.5,"{'feature': 'breadth_5', 'threshold': np.float64(0.6666666666666666), 'below': 1, 'above': -1}"
+5,filtered,logit_C0.01_conf0.55,{'model': 'logit_C0.01'}
+10,full,stump_direct_5_speed_q0.25,"{'feature': 'direct_5_speed', 'threshold': np.float64(6.4764909588177495e-06), 'below': 1, 'above': -1}"
+10,filtered,logit_C0.01_conf0.55,{'model': 'logit_C0.01'}
+15,full,stump_jpy_1_speed_q0.5,"{'feature': 'jpy_1_speed', 'threshold': np.float64(4.871121271884012e-05), 'below': 1, 'above': -1}"
+15,filtered,tree_d2_leaf80_conf0.6,"{'model': 'tree_d2_leaf80', 'tree_scaled': '|--- trend_atr30 <= 0.46\n|   |--- usd_60_speed <= -0.33\n|   |   |--- class: 1\n|   |--- usd_60_speed >  -0.33\n|   |   |--- class: 0\n|--- trend_atr30 >  0.46\n|   |--- breadth_1 <= 0.30\n|   |   |--- class: 0\n|   |--- breadth_1 >  0.30\n|   |   |--- class: 0\n'}"
+30,full,stump_weak_duration_q0.75,"{'feature': 'weak_duration', 'threshold': np.float64(6.0), 'below': -1, 'above': 1}"
+30,filtered,logit_C0.1_conf0.6,{'model': 'logit_C0.1'}
+60,full,stump_prior_pressure_10_q0.75,"{'feature': 'prior_pressure_10', 'threshold': np.float64(2.271926148028972e-05), 'below': -1, 'above': 1}"
+60,filtered,tree_d3_leaf80_conf0.55,"{'model': 'tree_d3_leaf80', 'tree_scaled': '|--- jpy_10_speed <= 0.14\n|   |--- pressure_change_5 <= 0.05\n|   |   |--- accel_10_vs30 <= -0.35\n|   |   |   |--- class: 1\n|   |   |--- accel_10_vs30 >  -0.35\n|   |   |   |--- class: 0\n|   |--- pressure_change_5 >  0.05\n|   |   |--- class: 1\n|--- jpy_10_speed >  0.14\n|   |--- class: 0\n'}"
