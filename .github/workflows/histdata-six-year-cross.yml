@@ -1,0 +1,47 @@
+name: HistData 2020-2025 USDJPY Flow
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/histdata-six-year-cross.yml'
+permissions:
+  contents: write
+concurrency:
+  group: histdata-2020-2025-flow
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install numpy pandas numba pyarrow
+      - name: Download public M1 archives for 13 pairs sequentially
+        run: |
+          mkdir -p results/currency_flow/histdata_six_year_cross
+          set -o pipefail
+          python results/currency_flow/exit_barriers_histdata_20261216/histdata_acquire.py --delay 4 --budget 78 | tee results/currency_flow/histdata_six_year_cross/acquisition.jsonl
+      - name: Run historical model and TP SL comparison
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          python results/currency_flow/exit_barriers_histdata_20261216/flow_exit_barriers.py --data histdata_raw --source histdata --out results/currency_flow/histdata_six_year_cross --cuts 2023-01-01 2025-01-01
+      - name: Save aggregate results and derived simulated trades, not raw market archives
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p results/currency_flow/histdata_six_year_cross
+          git add -A results/currency_flow/histdata_six_year_cross
+          if ! git diff --cached --quiet; then
+            git commit -m "HistData six calendar year USDJPY flow study outputs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
