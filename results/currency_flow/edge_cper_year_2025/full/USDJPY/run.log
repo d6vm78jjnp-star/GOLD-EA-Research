@@ -1,0 +1,12 @@
+verified USDJPY-2025.csv
+USDJPY 2025-01 ticks 3186042 events 3136 first 2025-01-02 10:00:02.753000+00:00 last 2025-01-28 23:59:59.950000+00:00
+USDJPY 2025-02 ticks 3434114 events 3218 first 2025-02-02 10:04:01.160000+00:00 last 2025-02-28 23:59:56.732000+00:00
+USDJPY 2025-03 ticks 5589298 events 4174 first 2025-03-01 00:00:00.328000+00:00 last 2025-03-30 23:59:56.389000+00:00
+USDJPY 2025-04 ticks 3182480 events 3494 first 2025-04-01 00:00:00.279000+00:00 last 2025-04-30 01:59:58.859000+00:00
+symbol       mode period           entry     n  wins   win_pct  max_loss_streak  net_per100_at1p8
+USDJPY paired_all    all      touch_move 14022  6615 47.175866               12        -15.083440
+USDJPY paired_all    all    confirm_move 14022  6602 47.083155               13        -15.250321
+USDJPY paired_all    all    touch_bidask 14022  5096 36.342890               31        -34.582798
+USDJPY paired_all    all  confirm_bidask 14022  5087 36.278705               40        -34.698331
+USDJPY paired_all    all   touch_delay1s 13326  6544 49.107009               13        -11.607384
+USDJPY paired_all    all confirm_delay1s 13326  6322 47.441093               12        -14.606033
