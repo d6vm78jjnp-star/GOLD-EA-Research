@@ -1,0 +1,55 @@
+name: Edge CPER 2025 tick validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/edge-cper-2025.yml'
+permissions:
+  contents: write
+concurrency:
+  group: edge-cper-2025
+  cancel-in-progress: false
+jobs:
+  annual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow
+      - name: Fixed full calendar year validation
+        shell: bash
+        run: |
+          set -uo pipefail
+          base=results/currency_flow/edge_cper_year_2025
+          # Each symbol isolated so failed downloads cannot be represented as full results.
+          for symbol in XAUUSD USDJPY; do
+            mkdir -p "$base/full/$symbol"
+            rm -f "$base"/{results.csv,coverage.csv,file_manifest.csv,events.csv.gz,daily.csv}
+            if python "$base/annual.py" --symbol "$symbol" 2>&1 | tee "$base/full/$symbol/run.log"; then
+              cp "$base"/{results.csv,coverage.csv,file_manifest.csv,events.csv.gz,daily.csv} "$base/full/$symbol/"
+              echo completed > "$base/full/$symbol/status.txt"
+            else
+              echo incomplete > "$base/full/$symbol/status.txt"
+            fi
+          done
+      - name: Upload research outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edge-cper-2025
+          path: results/currency_flow/edge_cper_year_2025/full
+      - name: Save results only
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git restore results/currency_flow/edge_cper_year_2025/{results.csv,coverage.csv,file_manifest.csv,events.csv.gz,daily.csv}
+          git add results/currency_flow/edge_cper_year_2025/full
+          if ! git diff --cached --quiet; then
+            git commit -m "Save 2025 Edge CPER actual tick validation outputs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

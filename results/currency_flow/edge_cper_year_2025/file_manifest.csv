@@ -1,0 +1,2 @@
+symbol,repo,rev,path,size,sha256,local
+XAUUSD,CarlosSilva1/xauusd-ticks,d14fc64dc3b0452732e60662d94b500a6bb3d534,year=2025/month=01/XAUUSD-2025-01-part0000.parquet,19621320,18eb3789b23c9a292c4e5c7167f265e34bd3a1d1887f1c5b492c1ab02af39c89,XAUUSD-2025-01-part0000.parquet
