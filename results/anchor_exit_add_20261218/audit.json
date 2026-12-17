@@ -1,0 +1,84 @@
+{
+  "hash": "7c3fa7bb2ca2336a88de642974f2238de5b8796603c6694aef327692e7b700c9",
+  "rows": 2159062,
+  "prefix_checks": [
+    [
+      10000,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      500000,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      1080000,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      1720000,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "signals_match": 2159062,
+  "signal_mismatch": 0,
+  "selected": [
+    0,
+    19,
+    7,
+    16,
+    30
+  ],
+  "parameters": [
+    "(180, None, None, None, 0)",
+    "(60, 0, None, None, 0)",
+    "(60, 5, None, None, 0)",
+    "(60, None, 5, None, 0)",
+    "(60, None, 10, None, 0)",
+    "(60, None, 20, None, 0)",
+    "(60, None, None, 10, 0)",
+    "(60, None, None, 20, 0)",
+    "(60, 0, 10, 20, 0)",
+    "(60, 0, 20, 20, 0)",
+    "(180, 0, None, None, 0)",
+    "(180, 5, None, None, 0)",
+    "(180, None, 5, None, 0)",
+    "(180, None, 10, None, 0)",
+    "(180, None, 20, None, 0)",
+    "(180, None, None, 10, 0)",
+    "(180, None, None, 20, 0)",
+    "(180, 0, 10, 20, 0)",
+    "(180, 0, 20, 20, 0)",
+    "(360, 0, None, None, 0)",
+    "(360, 5, None, None, 0)",
+    "(360, None, 5, None, 0)",
+    "(360, None, 10, None, 0)",
+    "(360, None, 20, None, 0)",
+    "(360, None, None, 10, 0)",
+    "(360, None, None, 20, 0)",
+    "(360, 0, 10, 20, 0)",
+    "(360, 0, 20, 20, 0)",
+    "(60, None, None, None, 1)",
+    "(180, None, None, None, 1)",
+    "(360, None, None, None, 1)"
+  ]
+}
