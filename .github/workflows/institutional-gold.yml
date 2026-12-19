@@ -1,0 +1,37 @@
+name: GOLD institutional six year
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/institutional-gold.yml'
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy
+      - run: |
+          set -o pipefail
+          python results/currency_flow/exit_barriers_histdata_20261216/histdata_acquire.py --symbols XAUUSD --budget 6 --delay 4 | tee results/institutional_gold/acquisition.jsonl
+      - run: python results/institutional_gold/backtest.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: institutional-gold-results
+          path: results/institutional_gold/
+      - if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add results/institutional_gold
+          if ! git diff --cached --quiet; then
+            git commit -m "GOLD six year results"
+            git pull --rebase origin main
+            git push
+          fi
